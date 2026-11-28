@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Koby Nguyen — Infrastructure and DevOps portfolio. Operations lab, deployment, monitoring, automation and data projects.">
   <meta name="theme-color" content="#0b1220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Koby Nguyen | Infrastructure & DevOps">
+  <meta property="og:description" content="Docker Compose, Nginx, GitLab CI/CD, Prometheus and Grafana — a hands-on operations lab, plus data and BI projects.">
+  <meta property="og:url" content="https://longcsharp05.github.io/Kobynguyen/">
+  <meta property="og:image" content="https://longcsharp05.github.io/Kobynguyen/images/retailgo-architecture.png">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Koby Nguyen | Infrastructure & DevOps</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#142238;--line:#26364c;--text:#e8eef7;--muted:#a4b2c5;--accent:#75d6c3;--blue:#8ab4f8;--max:1120px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     a{color:var(--accent);text-decoration:none}a:hover{color:#b5f1e6} .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#16243a;border:1px solid #2b3c52;border-radius:5px;padding:1px 5px;color:#c8e9e2}
     .top{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
     .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.04em;color:var(--text)}.navlinks{display:flex;gap:25px;flex-wrap:wrap;font-size:.92rem}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--accent)}
     .hero{padding:112px 0 92px;background:radial-gradient(ellipse at 80% 10%,rgba(69,132,166,.22),transparent 42%),linear-gradient(140deg,#0b1220 25%,#102039 100%);border-bottom:1px solid var(--line)}
@@ -18,12 +25,16 @@
     section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{max-width:720px;margin-bottom:34px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.035em;line-height:1.15;margin:8px 0 12px}.section-head p,.muted{color:var(--muted)}
     .feature{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,38px)}
     .feature h3{font-size:1.7rem;line-height:1.2;margin:10px 0}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.tag{border:1px solid #34465e;background:#16243a;color:#c8d6e8;border-radius:99px;padding:5px 10px;font-size:.78rem}
-    .architecture{align-self:center;background:#0b1423;border:1px solid #2b3c52;border-radius:12px;padding:22px}.archrow{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.archnode{background:#172940;border:1px solid #3b5874;border-radius:8px;padding:10px 13px;text-align:center;font-size:.85rem;font-weight:700}.arrow{text-align:center;color:var(--accent);padding:8px}
+    .architecture{align-self:center;background:#0b1423;border:1px solid #2b3c52;border-radius:12px;padding:22px}.archrow{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.archrow+.archrow{margin-top:9px}.archnode{background:#172940;border:1px solid #3b5874;border-radius:8px;padding:10px 13px;text-align:center;font-size:.85rem;font-weight:700}.arrow{text-align:center;color:var(--accent);padding:8px}
+    .status{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:6px 13px;border:1px solid #2c5a52;background:rgba(117,214,195,.08);border-radius:99px;font-size:.85rem;color:#bfeee5}.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(117,214,195,.18)}
+    .outcomes{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}.outcomes li{position:relative;padding-left:22px;color:#c3d0e2;font-size:.94rem;line-height:1.55}.outcomes li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+    .diagram{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,24px)}.diagram h3{margin:0 0 4px;font-size:1.05rem}.diagram p{margin:0 0 16px;color:var(--muted);font-size:.9rem}.diagram a.img{display:block;background:#fff;border-radius:10px;padding:10px;overflow:hidden}.diagram img{display:block;width:100%;height:auto}
+    .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.shots figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}.shots figure.wide{grid-column:1/-1}.shots a{display:block;background:#0b1423}.shots img{display:block;width:100%;height:auto}.shots figcaption{padding:10px 14px;color:var(--muted);font-size:.84rem;margin-top:auto}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px;display:flex;flex-direction:column;min-height:225px}.card h3{margin:0 0 9px;font-size:1.16rem}.card p{color:var(--muted);font-size:.94rem;margin:0 0 18px}.card .more{margin-top:auto;font-weight:700}
     .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.skill h3{margin:0 0 8px;color:var(--accent);font-size:1rem}.skill p{margin:0;color:var(--muted)}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:32px}.aboutbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:25px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fact{padding:15px;background:var(--panel2);border-radius:9px}.fact strong{display:block;font-size:1.25rem}.fact span{color:var(--muted);font-size:.85rem}
     footer{padding:36px 0;color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:760px){.nav{height:auto;padding:17px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:15px}.hero{padding:76px 0 66px}.feature,.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr}section{padding:62px 0}}
+    @media(max-width:760px){.nav{height:auto;padding:17px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:15px}.hero{padding:76px 0 66px}.feature,.about,.shots{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr}section{padding:62px 0}}
   </style>
 </head>
 <body>
@@ -36,6 +47,7 @@
     <h1>Building reliable systems.<br><span>Learning by operating.</span></h1>
     <p class="lead">I'm Koby Nguyen, a Management Information Systems student at the National Economics University. I’m developing hands-on skills in Linux, containerized deployment, networking, CI/CD and observability — with a foundation in databases and data systems.</p>
     <div class="actions"><a class="btn primary" href="#work">Explore featured work</a><a class="btn" href="mailto:longcsharp05@gmail.com">Contact me</a><a class="btn" href="https://github.com/LONGCSHARP05" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="status"><i></i>Available for full-time roles · Hanoi, Vietnam</div>
   </div></header>
 
   <main>
@@ -44,19 +56,40 @@
       <div class="feature">
         <div>
           <div class="eyebrow">Infrastructure & DevOps practice</div>
-          <h3>From application deployment to operational visibility</h3>
-          <p class="muted">The lab runs a Spring Boot application and PostgreSQL with Docker Compose. Nginx acts as the entry point, routing web traffic and API/Actuator requests. The project also includes a GitLab CI/CD pipeline, database backup/restore runbook, and a Prometheus–Grafana monitoring stack with Node Exporter.</p>
+          <h3>From application deployment to host-level monitoring</h3>
+          <p class="muted">The lab runs a Spring Boot application and PostgreSQL with Docker Compose. Nginx acts as the entry point, routing web traffic and API/Actuator requests. The project also includes a GitLab CI/CD pipeline, database backup/restore runbook, and a Prometheus–Grafana monitoring stack collecting host metrics through Node Exporter.</p>
+          <ul class="outcomes">
+            <li>3-stage GitLab pipeline: config validation → image build → manual deploy</li>
+            <li>Post-deploy HTTP checks on <code>/actuator/health</code> and the dashboard API</li>
+            <li>Container healthchecks with <code>depends_on</code> ordering (database → API → web)</li>
+            <li>Verified PostgreSQL backups (<code>pg_dump</code> + <code>pg_restore --list</code>) with 7-day retention and a restore test</li>
+            <li>Prometheus scraping every 15 seconds, visualised in Grafana</li>
+          </ul>
           <div class="tagrow"><span class="tag">Docker Compose</span><span class="tag">Nginx</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL 17</span><span class="tag">GitLab CI/CD</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
           <a class="btn primary" href="https://gitlab.com/LONGCSHARP05/retailgo-operations-lab" target="_blank" rel="noopener">View project repository ↗</a>
-          <p class="muted" style="font-size:.82rem;margin-top:12px">Repository access may be restricted if it remains private.</p>
+          <p class="muted" style="font-size:.82rem;margin-top:12px">The repository is currently private — code walkthrough available on request.</p>
         </div>
-        <div class="architecture" aria-label="High-level application architecture">
-          <div class="archrow"><div class="archnode">Client / Browser</div></div><div class="arrow">↓</div>
-          <div class="archrow"><div class="archnode">Nginx<br><small>Reverse proxy</small></div></div><div class="arrow">↓</div>
-          <div class="archrow"><div class="archnode">Spring Boot API</div><div class="archnode">Frontend</div></div><div class="arrow">↓</div>
-          <div class="archrow"><div class="archnode">PostgreSQL</div></div>
-          <div class="arrow">↕ Metrics & monitoring</div>
-          <div class="archrow"><div class="archnode">Prometheus</div><div class="archnode">Grafana</div><div class="archnode">Node Exporter</div></div>
+        <div class="architecture" aria-label="Stack summary">
+          <div class="eyebrow" style="margin-bottom:12px">Stack at a glance</div>
+          <div class="archrow"><div class="archnode">Nginx<br><small>Reverse proxy</small></div><div class="archnode">Spring Boot<br><small>REST API</small></div><div class="archnode">PostgreSQL 17<br><small>Data</small></div></div>
+          <div class="archrow"><div class="archnode">GitLab CI/CD<br><small>Delivery</small></div><div class="archnode">Prometheus + Grafana<br><small>Monitoring</small></div></div>
+          <p class="muted" style="font-size:.85rem;margin:16px 0 0;text-align:center">Full diagram below ↓</p>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Architecture</h3>
+        <p>CI/CD pipeline, application stack, monitoring stack and operations scripts. Click to open full size.</p>
+        <a class="img" href="images/retailgo-architecture.png" target="_blank" rel="noopener"><img src="images/retailgo-architecture.png" alt="RetailGo Operations Lab architecture: GitLab CI/CD pipeline deploying a Docker Compose stack of Nginx, Spring Boot API and PostgreSQL, with Prometheus, Grafana and Node Exporter monitoring and backup scripts" loading="lazy"></a>
+      </div>
+      <div class="diagram">
+        <h3>In operation</h3>
+        <p>Captured from the running lab: host metrics in Grafana, green GitLab pipelines, healthy containers, a verified backup and Prometheus targets. Click an image to open full size.</p>
+        <div class="shots">
+          <figure class="wide"><a href="images/grafana-dashboard.png" target="_blank" rel="noopener"><img src="images/grafana-dashboard.png" alt="Grafana Node Exporter Full dashboard showing CPU, memory, network and disk metrics from the lab host" loading="lazy"></a><figcaption>Grafana — host metrics via Node Exporter (CPU, memory, network, disk)</figcaption></figure>
+          <figure><a href="images/pipeline.png" target="_blank" rel="noopener"><img src="images/pipeline.png" alt="GitLab pipelines list with passed pipelines, including three-stage runs on the main branch" loading="lazy"></a><figcaption>GitLab CI/CD — passed pipelines (validate, build, deploy on main)</figcaption></figure>
+          <figure><a href="images/containers-healthy.png" target="_blank" rel="noopener"><img src="images/containers-healthy.png" alt="Terminal showing application and monitoring containers running, with database, API and web healthy" loading="lazy"></a><figcaption>Docker Compose — database, API and web report healthy</figcaption></figure>
+          <figure class="wide"><a href="images/ops-checks.png" target="_blank" rel="noopener"><img src="images/ops-checks.png" alt="Terminal output of a verified PostgreSQL backup with 7-day retention, followed by an Actuator health check returning status UP" loading="lazy"></a><figcaption>Operations — verified database backup (7-day retention) and post-deploy health check returning <code>UP</code></figcaption></figure>
+          <figure class="wide"><a href="images/prometheus-targets.png" target="_blank" rel="noopener"><img src="images/prometheus-targets.png" alt="Prometheus query for up showing prometheus and node-exporter targets with value 1" loading="lazy"></a><figcaption>Prometheus — <code>up</code> query: both scrape targets healthy</figcaption></figure>
         </div>
       </div>
     </div></section>
@@ -68,6 +101,7 @@
         <article class="card"><div class="eyebrow">Business intelligence · Power BI</div><h3>ShopNow Online Business Analysis</h3><p>Business performance analysis covering approximately $29.4M in revenue, customer demographics and RFM segmentation.</p><a class="more" href="projects/powerbi-shopnow.pdf" target="_blank" rel="noopener">Read project report ↗</a></article>
         <article class="card"><div class="eyebrow">Analytics · Tableau</div><h3>Bank Foreign Exchange Dashboard</h3><p>Interactive analysis of revenue, cost and profit across years, provinces, product categories and customer segments.</p><a class="more" href="https://public.tableau.com/app/profile/nguy.n.th.nh.long7161/viz/Bankforeignexchagetransactionsdashboard/bank" target="_blank" rel="noopener">Open Tableau dashboard ↗</a></article>
       </div>
+      <p class="muted" style="margin-top:22px">Looking for my data and BI work? <a href="data-portfolio.html">View the Data Portfolio →</a></p>
     </div></section>
 
     <section id="skills"><div class="wrap">
